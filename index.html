@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitacion San Valentin</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuentes Google -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@400;600&display=swap"
+        rel="stylesheet">
+    <!-- Confetti JS -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #ffe4e6;
+            overflow-x: hidden;
+        }
+
+        .script-font {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Animación de corazones flotantes */
+        .floating-heart {
+            position: absolute;
+            color: rgba(255, 182, 193, 0.6);
+            animation: float 6s infinite ease-in-out;
+            z-index: 0;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) scale(0.5);
+                opacity: 0;
+            }
+
+            50% {
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: translateY(-10vh) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* Estilo del Ticket */
+        .ticket-border {
+            background-image: linear-gradient(to right, #d1d5db 50%, rgba(255, 255, 255, 0) 0%);
+            background-position: bottom;
+            background-size: 20px 2px;
+            background-repeat: repeat-x;
+        }
+
+        .hidden-screen {
+            display: none;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .visible-screen {
+            display: flex;
+            opacity: 1;
+            animation: fadeIn 1s forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body
+    class="h-screen flex items-center justify-center relative overflow-hidden bg-gradient-to-br from-pink-100 via-red-50 to-pink-200">
+
+    <!-- Fondo de corazones (generado por JS) -->
+    <div id="hearts-container" class="absolute inset-0 pointer-events-none"></div>
+
+    <!-- PANTALLA 1: La Pregunta -->
+    <div id="question-screen"
+        class="visible-screen flex-col items-center justify-center w-full max-w-md p-6 z-10 text-center">
+
+        <div
+            class="bg-white/80 backdrop-blur-sm p-8 rounded-3xl shadow-2xl border-4 border-pink-200 transform transition hover:scale-105 duration-300">
+            <div class="text-6xl mb-4">💌</div>
+            <h1 class="text-4xl md:text-5xl text-pink-600 font-bold mb-2 script-font">Hola, Nataly</h1>
+            <p class="text-gray-600 text-lg mb-6">Tengo una pregunta muy importante...</p>
+
+            <p class="text-2xl text-gray-800 font-semibold mb-8 leading-relaxed">
+                ¿Me harías el honor de ser mi <br>
+                <span class="text-red-500 script-font text-4xl">San Valentín</span>?
+            </p>
+
+            <div class="flex flex-col md:flex-row gap-4 justify-center items-center relative h-24 md:h-auto">
+                <button onclick="acceptProposal()"
+                    class="bg-red-500 hover:bg-red-600 text-white font-bold py-3 px-8 rounded-full shadow-lg transform transition hover:scale-110 z-20">
+                    ¡Sí, acepto! 💖
+                </button>
+
+                <button id="no-btn" onmouseover="moveButton()" onclick="moveButton()"
+                    class="bg-gray-400 text-white font-bold py-3 px-8 rounded-full shadow-md transition absolute md:static z-10"
+                    style="transition: all 0.2s ease;">
+                    No 😢
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PANTALLA 2: La Reserva (Ticket) -->
+    <div id="success-screen" class="hidden-screen flex-col items-center justify-center w-full max-w-lg p-4 z-10">
+
+        <h2 class="text-3xl text-red-600 script-font font-bold mb-6 text-center animate-bounce">¡Sabía que dirías que
+            sí! ❤️</h2>
+
+        <!-- Diseño del Ticket -->
+        <div
+            class="bg-white w-full rounded-2xl shadow-2xl overflow-hidden relative border border-gray-200 flex flex-col md:flex-row">
+
+            <!-- Lado Izquierdo (Detalles) -->
+            <div class="p-8 flex-1 relative bg-gradient-to-br from-white to-pink-50">
+                <div class="absolute top-0 right-0 p-4 opacity-10">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-24 w-24 text-red-500" fill="currentColor"
+                        viewBox="0 0 24 24">
+                        <path
+                            d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                    </svg>
+                </div>
+
+                <h3 class="text-xs font-bold tracking-widest text-gray-400 uppercase mb-1">Invitación Oficial</h3>
+                <h2 class="text-2xl font-bold text-gray-800 mb-4">San Valentín</h2>
+
+                <div class="space-y-4">
+                    <div>
+                        <p class="text-xs text-gray-500 uppercase">Invitada de Honor</p>
+                        <p class="text-lg font-semibold text-pink-600">Nataly</p>
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-500 uppercase">Anfitrión</p>
+                        <p class="text-lg font-semibold text-blue-600">Rosber</p>
+                    </div>
+                    <div class="flex gap-4">
+                        <div>
+                            <p class="text-xs text-gray-500 uppercase">Fecha</p>
+                            <p class="font-bold text-gray-800">14 Feb, 2026</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500 uppercase">Hora</p>
+                            <p class="font-bold text-gray-800">04:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Línea punteada y círculos (efecto ticket) -->
+            <div class="relative w-full md:w-0 h-4 md:h-auto border-t-2 md:border-l-2 border-dashed border-gray-300">
+                <div class="absolute -left-3 -top-3 md:-top-3 md:-left-3 bg-red-50 rounded-full h-6 w-6"></div>
+                <div class="absolute -right-3 -top-3 md:bottom-0 md:-left-3 bg-red-50 rounded-full h-6 w-6"></div>
+            </div>
+
+            <!-- Lado Derecho (Validación) -->
+            <div class="bg-red-500 p-6 flex flex-col justify-center items-center text-white md:w-32 text-center">
+                <div class="border-2 border-white/50 p-2 mb-12 rounded">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
+                    </svg>
+                </div>
+                <span class="text-xs font-mono opacity-80 rotate-0 md:-rotate-90 whitespace-nowrap">ID:
+                    AMOR-ETERNO</span>
+            </div>
+        </div>
+
+        <p class="mt-6 text-gray-500 text-sm text-center italic">"Prometo que será una dia memorable."</p>
+    </div>
+
+    <script>
+        // Lógica para mover el botón "No"
+        const noBtn = document.getElementById('no-btn');
+        const questionScreen = document.getElementById('question-screen');
+        const successScreen = document.getElementById('success-screen');
+
+        function moveButton() {
+            // Obtener dimensiones de la ventana y del botón
+            const containerRect = questionScreen.getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+
+            // Calcular nueva posición aleatoria dentro de límites razonables
+            // Usamos fixed para que se mueva relativo a la ventana si es necesario, 
+            // o absolute relativo al contenedor padre.
+
+            // Simplemente cambiamos la posición a absolute si no lo es y damos coordenadas random
+            noBtn.style.position = 'absolute';
+
+            const maxX = window.innerWidth - btnRect.width - 20;
+            const maxY = window.innerHeight - btnRect.height - 20;
+
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        // Lógica al aceptar
+        function acceptProposal() {
+            // Disparar confeti
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#ff0000', '#ff69b4', '#ffffff']
+            });
+
+            // Transición de pantallas
+            questionScreen.style.display = 'none';
+            successScreen.style.display = 'flex';
+
+            setTimeout(() => {
+                successScreen.classList.remove('hidden-screen');
+                successScreen.classList.add('visible-screen');
+            }, 100);
+
+            // Más confeti automático cada cierto tiempo
+            setInterval(() => {
+                confetti({
+                    particleCount: 50,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 }
+                });
+                confetti({
+                    particleCount: 50,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 }
+                });
+            }, 3000);
+        }
+
+        // Generar corazones flotantes de fondo
+        function createHearts() {
+            const container = document.getElementById('hearts-container');
+            const hearts = ['❤️', '💖', '💕', '🌹'];
+
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('floating-heart');
+                heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+
+                container.appendChild(heart);
+
+                // Limpiar elementos viejos
+                setTimeout(() => {
+                    heart.remove();
+                }, 7000);
+            }, 500);
+        }
+
+        // Iniciar corazones
+        createHearts();
+    </script>
+</body>
+
+</html>
